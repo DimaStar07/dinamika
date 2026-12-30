@@ -1,36 +1,43 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Динамика: законы Ньютона</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
-header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Динамика: законы Ньютона</title><style>*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0a0e1a;color:#e2e8f0;min-height:100vh}
+header{padding:44px 20px 26px;text-align:center;background:radial-gradient(ellipse at 50% -20%,rgba(59,130,246,.18),transparent 60%),radial-gradient(ellipse at 80% 0,rgba(139,92,246,.12),transparent 50%);border-bottom:1px solid rgba(139,92,246,.25)}
+h1{margin:0 0 8px;font-size:clamp(24px,5vw,34px);background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.sub{color:#94a3b8;font-size:15px}
 main{max-width:940px;margin:0 auto;padding:18px}
-h2{font-size:20px;margin:24px 0 10px;color:#17697F}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
-button:hover{border-color:#B8471C;color:#B8471C}button.on{background:#17262D;color:#fff;border-color:#17262D}
-.card{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
-.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;color:#17697F;margin:4px 0}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin:10px 0}
-input[type=range]{width:180px}
-canvas{display:block;margin:0 auto;background:#fff;border:1px solid #E4E0D6;border-radius:12px}
+h2{font-size:22px;margin:28px 0 12px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;justify-content:center}
+button{font:inherit;cursor:pointer;border:1px solid #2a3550;background:#141b2d;color:#e2e8f0;border-radius:10px;padding:8px 14px;transition:all .2s ease}
+button:hover{border-color:#3b82f6;color:#fff;transform:translateY(-2px);box-shadow:0 6px 18px rgba(59,130,246,.25)}
+button.on{background:linear-gradient(90deg,#3b82f6,#8b5cf6);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(139,92,246,.35)}
+.card{background:#141b2d;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(59,130,246,.18)}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:17px;color:#60a5fa;margin:6px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin:12px 0}
+label{color:#94a3b8;font-size:14px}
+input[type=range]{width:180px;accent-color:#8b5cf6;vertical-align:middle}
+canvas{display:block;margin:0 auto;background:#0f1524;border:1px solid #2a3550;border-radius:12px;max-width:100%;height:auto;box-shadow:0 4px 16px rgba(0,0,0,.35)}
 .q{font-size:15px;margin-bottom:8px}
-button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
-button:hover{border-color:#B8471C;color:#B8471C}
-input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff}
-.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
-.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
-.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}</style></head>
-<body><header><h1>Динамика: законы Ньютона</h1><div class="sub">Три закона, силы, интерактив с тележкой и задачи.</div></header>
+input:not([type=range]){font:inherit;padding:8px 12px;border:1px solid #2a3550;border-radius:10px;background:#0f1524;color:#e2e8f0}
+input:not([type=range]):focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.fb{font-size:14px;margin-top:8px;display:none;background:#0f1524;border:1px solid #2a3550;border-radius:8px;padding:10px 12px}
+.fb.show{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ok{color:#34d399;font-weight:600}.bad{color:#f87171;font-weight:600}
+.score{font-size:14px;color:#94a3b8;margin:6px 0 12px}.score b{color:#e2e8f0}</style></head>
+<body><header><h1>🚀 Динамика: законы Ньютона</h1><div class="sub">Три закона, силы, интерактив с тележкой и задачи.</div></header>
 <main><div class="tabs" id="tabs"></div><div id="content"></div></main>
 <script>
 var tabs=document.getElementById('tabs'),content=document.getElementById('content');
-var tabsData=['Законы','Симуляция','Задачи'];var cur=0;
+var tabsData=['📜 Законы','🎮 Симуляция','✏️ Задачи'];var cur=0;
 function renderTabs(){tabs.innerHTML='';tabsData.forEach(function(n,i){var b=document.createElement('button');b.textContent=n;b.className=(i===cur?'on':'');b.onclick=function(){cur=i;render();};tabs.appendChild(b);});}
 function render(){renderTabs();var c=content;c.innerHTML='';
  var W=560,H=320;
- if(cur===0){var d=document.createElement('div');d.innerHTML='<h2>Три закона Ньютона</h2>';
+ if(cur===0){var d=document.createElement('div');d.innerHTML='<h2>📜 Три закона Ньютона</h2>';
   d.innerHTML+='<div class="card"><b>1-й закон (инерция):</b> тело сохраняет состояние покоя или равномерного движения, пока на него не подействует другая сила.</div>';
   d.innerHTML+='<div class="card"><b>2-й закон:</b> ускорение пропорционально силе и обратно пропорционально массе.<div class="f">F = ma</div></div>';
   d.innerHTML+='<div class="card"><b>3-й закон:</b> тела действуют друг на друга с силами, равными по модулю и противоположными по направлению.<div class="f">F₁₂ = −F₂₁</div></div>';
   c.appendChild(d);}
- else if(cur===1){var d=document.createElement('div');d.innerHTML='<h2>Симуляция: сила и ускорение</h2>';
+ else if(cur===1){var d=document.createElement('div');d.innerHTML='<h2>🎮 Симуляция: сила и ускорение</h2>';
   var row=document.createElement('div');row.className='row';
   row.innerHTML='<label>F: <input id="F" type="range" min="0" max="50" step="5" value="20"> <span id="Fv">20 Н</span></label><label>m: <input id="m" type="range" min="1" max="10" step="1" value="4"> <span id="mv">4 кг</span></label>';
   d.appendChild(row);
@@ -40,28 +47,28 @@ function render(){renderTabs();var c=content;c.innerHTML='';
   function draw(){var F=parseFloat(document.getElementById('F').value),m=parseFloat(document.getElementById('m').value);
    document.getElementById('Fv').textContent=F+' Н';document.getElementById('mv').textContent=m+' кг';
    var a=F/m;
-   document.getElementById('res').innerHTML='a = F/m = '+F+'/'+m+' = <b>'+a.toFixed(2)+' м/с²</b>';
+   document.getElementById('res').innerHTML='a = F/m = '+F+'/'+m+' = <b style="color:#60a5fa">'+a.toFixed(2)+' м/с²</b>';
    ctx.clearRect(0,0,W,H);
    // рельс
-   ctx.strokeStyle='#5b6b73';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(40,220);ctx.lineTo(W-40,220);ctx.stroke();
+   ctx.strokeStyle='#64748b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(40,220);ctx.lineTo(W-40,220);ctx.stroke();
    // тележка
    var tx=80+a*8;
-   ctx.fillStyle='#17262D';ctx.fillRect(tx,180,60,36);
-   ctx.fillStyle='#17262D';ctx.beginPath();ctx.arc(tx+12,220,7,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(tx+48,220,7,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#3b82f6';ctx.fillRect(tx,180,60,36);
+   ctx.fillStyle='#e2e8f0';ctx.beginPath();ctx.arc(tx+12,220,7,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(tx+48,220,7,0,Math.PI*2);ctx.fill();
    // стрелка силы
-   ctx.strokeStyle='#B8471C';ctx.lineWidth=3;
+   ctx.strokeStyle='#f59e0b';ctx.lineWidth=3;
    ctx.beginPath();ctx.moveTo(tx+60,198);ctx.lineTo(tx+60+F*2.4,198);ctx.stroke();
-   ctx.fillStyle='#B8471C';ctx.beginPath();ctx.moveTo(tx+60+F*2.4,198);ctx.lineTo(tx+52+F*2.4,193);ctx.lineTo(tx+52+F*2.4,203);ctx.closePath();ctx.fill();
-   ctx.fillStyle='#17697F';ctx.font='13px sans-serif';ctx.fillText('F = '+F+' Н',tx+60+F*2.4+8,202);}
+   ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.moveTo(tx+60+F*2.4,198);ctx.lineTo(tx+52+F*2.4,193);ctx.lineTo(tx+52+F*2.4,203);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#60a5fa';ctx.font='13px sans-serif';ctx.fillText('F = '+F+' Н',tx+60+F*2.4+8,202);}
   document.getElementById('F').oninput=draw;document.getElementById('m').oninput=draw;draw();c.appendChild(d);}
- else{var d=document.createElement('div');d.innerHTML='<h2>Задачи</h2>';
+ else{var d=document.createElement('div');d.innerHTML='<h2>✏️ Задачи</h2>';
   var T=[{q:'На тело массой 5 кг действует сила 15 Н. Ускорение?',a:3,u:'м/с²',sol:'a = F/m = 15/5 = 3 м/с².'},
    {q:'Импульс тела массой 2 кг, движущегося со скоростью 3 м/с?',a:6,u:'кг·м/с',sol:'p = mv = 2·3 = 6 кг·м/с.'},
    {q:'Сила 10 Н перемещает тело на 4 м по её направлению. Работа?',a:40,u:'Дж',sol:'A = Fs = 10·4 = 40 Дж.'},
    {q:'Тело массой 3 кг движется с ускорением 2 м/с². Сила?',a:6,u:'Н',sol:'F = ma = 3·2 = 6 Н.'}];
   var done=0;
   T.forEach(function(t,i){var x=document.createElement('div');x.className='card';
-   x.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="ответ" size="8"><span style="color:#5b6b73;font-size:14px">'+t.u+'</span><button>Проверить</button><button class="sol">Решение</button></div><div class="fb"></div>';
+   x.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="ответ" size="8"><span style="color:#94a3b8;font-size:14px">'+t.u+'</span><button>Проверить</button><button class="sol">Решение</button></div><div class="fb"></div>';
    var inp=x.querySelector('input'),fb=x.querySelector('.fb'),btns=x.querySelectorAll('button');
    btns[0].onclick=function(){var v=parseFloat(inp.value.replace(',','.'));if(isNaN(v)){fb.textContent='Введи число.';fb.classList.add('show');return;}
     if(Math.abs(v-t.a)<0.5){fb.innerHTML='<span class="ok">Верно!</span> '+t.sol;done++;}
